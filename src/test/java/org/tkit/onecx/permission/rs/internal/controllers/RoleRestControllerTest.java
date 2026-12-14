@@ -397,12 +397,12 @@ class RoleRestControllerTest extends AbstractTest {
     void getTokenRolesTest() {
 
         // bearer prefix
-        var accessToken = createAccessTokenBearer(USER_ALICE);
+        var request = new RolesTokenRequestDTO().token(createAccessTokenBearer(USER_ALICE));
 
         var dto = given()
                 .auth().oauth2(getKeycloakClientToken("testClient"))
                 .contentType(APPLICATION_JSON)
-                .body(accessToken)
+                .body(request)
                 .post("/token")
                 .then()
                 .statusCode(OK.getStatusCode())

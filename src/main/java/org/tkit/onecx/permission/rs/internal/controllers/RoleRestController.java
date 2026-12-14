@@ -69,8 +69,8 @@ public class RoleRestController implements RoleInternalApi {
     }
 
     @Override
-    public Response getTokenRoles(@LogExclude String token) {
-        var roles = tokenService.getTokenRoles(token);
+    public Response getTokenRoles(@LogExclude RolesTokenRequestDTO request) {
+        var roles = tokenService.getTokenRoles(request.getToken());
         return Response.status(Response.Status.OK).entity(roles).build();
     }
 
